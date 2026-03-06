@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet 16 Mutia</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#ffb6d9,#ffd6ec);
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+.slide{
+display:none;
+padding:40px;
+height:100vh;
+box-sizing:border-box;
+}
+
+.active{
+display:block;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+h1{
+font-size:40px;
+margin-top:20px;
+}
+
+p{
+max-width:600px;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+}
+
+img{
+width:250px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4fa3;
+font-size:16px;
+cursor:pointer;
+margin:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:40px;
+height:50px;
+background:red;
+border-radius:50%;
+animation:float 8s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+  <audio autoplay loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- Balon -->
+<div class="balloon" style="left:10%; background:#ff4fa3; animation-duration:9s;"></div>
+<div class="balloon" style="left:30%; background:#ff7ad1; animation-duration:7s;"></div>
+<div class="balloon" style="left:50%; background:#ff9be3; animation-duration:8s;"></div>
+<div class="balloon" style="left:70%; background:#ff4fa3; animation-duration:6s;"></div>
+<div class="balloon" style="left:90%; background:#ff7ad1; animation-duration:10s;"></div>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+
+<h1>🎂 Happy Sweet 16 🎀</h1>
+
+<img src="mutia.jpg">
+
+<p>
+Hai Mutia Khairunissa 🤍  
+Hari ini bukan hari biasa, karena hari ini adalah hari dimana
+seorang manusia yang sangat spesial lahir ke dunia ini.
+
+Selamat ulang tahun yang ke-16 yaa Mutia 🎉  
+Semoga hari ini kamu dipenuhi tawa, kebahagiaan,
+dan orang-orang yang sayang sama kamu.
+
+Dari seseorang yang bernama <b>Rial</b>,
+yang selalu berharap kamu bahagia setiap harinya.
+</p>
+
+<button onclick="nextSlide()">Next ➜</button>
+
+</div>
+
+
+<!-- SLIDE 2 -->
+<div class="slide">
+
+<h1>✨ Untuk Mutia ✨</h1>
+
+<img src="mutia(2).jpg">
+
+<p>
+Mutia, kamu itu orang yang unik.
+Kadang lucu, kadang random,
+kadang juga bikin orang kesel sedikit,
+tapi justru itu yang bikin kamu spesial.
+
+Kamu punya cara sendiri buat bikin dunia orang lain
+jadi lebih hangat.
+
+16 tahun adalah perjalanan baru.
+Banyak mimpi, banyak cerita,
+dan banyak hal indah yang masih menunggu kamu.
+
+Tetap jadi Mutia yang ceria,
+Mutia yang kuat,
+dan Mutia yang selalu bikin orang tersenyum.
+</p>
+
+<button onclick="prevSlide()">⬅ Back</button>
+<button onclick="nextSlide()">Next ➜</button>
+
+</div>
+
+
+<!-- SLIDE 3 -->
+<div class="slide">
+
+<h1>💖 From Rial 💖</h1>
+
+<img src="mutia(3).jpg">
+
+<p>
+Terakhir dari aku, Rial.
+
+Terima kasih sudah menjadi Mutia yang aku kenal.
+Terima kasih untuk semua tawa,
+semua cerita,
+dan semua momen kecil yang berarti.
+
+Semoga di umur 16 ini
+kamu semakin bahagia,
+semakin kuat,
+dan semua mimpi kamu
+pelan-pelan jadi nyata.
+
+Sekali lagi…
+
+<b>Happy Sweet 16 Mutia Khairunissa 🎂</b>
+
+Semoga tahun ini jadi salah satu tahun
+paling indah dalam hidup kamu ✨
+</p>
+
+<button onclick="prevSlide()">⬅ Back</button>
+
+</div>
+
+
+<script>
+
+let slideIndex = 0;
+let slides = document.getElementsByClassName("slide");
+
+function showSlide(n){
+for(let i=0;i<slides.length;i++){
+slides[i].classList.remove("active");
+}
+slides[n].classList.add("active");
+}
+
+function nextSlide(){
+slideIndex++;
+if(slideIndex >= slides.length){slideIndex=0;}
+showSlide(slideIndex);
+}
+
+function prevSlide(){
+slideIndex--;
+if(slideIndex < 0){slideIndex = slides.length-1;}
+showSlide(slideIndex);
+}
+  
+  function playMusic(){
+document.getElementById("musik").play();
+  
+ 
+</script>
+
+</body>
+</html>
